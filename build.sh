@@ -6,10 +6,10 @@ BUNDLE_DIR="build/${APP_NAME}.app"
 CONTENTS_DIR="${BUNDLE_DIR}/Contents"
 MACOS_DIR="${CONTENTS_DIR}/MacOS"
 
-echo "==> Building ${APP_NAME} (release)..."
-swift build -c release
+echo "==> Building ${APP_NAME} (release, universal arm64 + x86_64)..."
+swift build -c release --arch arm64 --arch x86_64
 
-BIN_PATH="$(swift build -c release --show-bin-path)/${APP_NAME}"
+BIN_PATH="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)/${APP_NAME}"
 
 echo "==> Packaging ${BUNDLE_DIR}..."
 rm -rf "${BUNDLE_DIR}"
